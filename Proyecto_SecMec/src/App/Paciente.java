@@ -15,12 +15,12 @@ public class Paciente extends Persona {
      * @param email : Email de la persona.
      * @param direccion : Dirección de la persona.
      */
-    public Paciente(String nombre, String dni, String email, String direccion) {
+    public Paciente(String nombre, String dni, String email, String direccion, Medico medicoAsignado) {
         super(nombre, dni, email, direccion);
         // Establece los valores por defecto del historial médico
         // y el médico como vacíos.
         this.historial = new HistorialMedico();
-        this.medicoAsignado = null;
+        this.medicoAsignado = medicoAsignado;
     }
 
     /**
@@ -69,6 +69,8 @@ public class Paciente extends Persona {
         	+ "\n"
         	+ "Medico asignado: " + (this.medicoAsignado != null ? this.medicoAsignado.getNombre() : "N/A")
         	+ "\n"
-        	+ "Historial: Entradas = " + this.historial.getEntradas().size();
+        	+ "Historial: Entradas = " + this.historial.getEntradas().size() + "\n"
+        	+ "Costes Totales: " + this.historial.obtenerTotalCostes() + "\n"
+        	+ "Receta por el genero: " + this.historial.obtenerRecetasPorGravedad(EntradaHistorial.Gravedad.GRAVE);
     }
 }

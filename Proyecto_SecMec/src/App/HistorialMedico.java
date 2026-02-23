@@ -3,6 +3,7 @@ package App;
 import java.util.ArrayList;
 import java.util.List;
 
+
 /**
  * Clase que representa un HistorialMedico compuesto
  * de varias entradas en el historial.
@@ -34,6 +35,24 @@ public class HistorialMedico {
 		this.entradas.add(nuevaEntrada);
 	}
 	
+	public List<Receta> obtenerRecetasPorGravedad(EntradaHistorial.Gravedad gravedad) {
+	    List<Receta> resultado = new ArrayList<>();
+	    for (EntradaHistorial entrada : entradas) {
+	        if (entrada.getGravedad() == gravedad) {
+	            resultado.add((Receta) entrada);
+	        }
+	    }
+	    return resultado;
+	}
+	
+	public int obtenerTotalCostes() {
+		int resultado = 0;
+		for (EntradaHistorial entrada : entradas) {
+			resultado = resultado + entrada.getCoste();
+		}
+		return resultado;
+	}
+	
     /**
      * Override de `toString` que devuelve una representación
      * en texto de las entradas en el historial.
@@ -53,3 +72,4 @@ public class HistorialMedico {
 		return res;
 	}
 }
+

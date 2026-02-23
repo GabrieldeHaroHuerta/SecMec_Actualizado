@@ -12,6 +12,8 @@ public abstract class EntradaHistorial {
 	private LocalDate fecha;
 	private String idMedico;
 	private String causa;
+	private int coste;
+	private Gravedad gravedad;
 	
 	/**
 	 * Constructor público para la entrada en el historial.
@@ -19,10 +21,19 @@ public abstract class EntradaHistorial {
 	 * @param idMedico : Id del médico responsable de la entrada.
 	 * @param causa : Causa para la creación de la entrada.
 	 */
-	public EntradaHistorial(LocalDate fecha, String idMedico, String causa) {
+	public EntradaHistorial(LocalDate fecha, String idMedico, String causa, int coste, Gravedad gravedad) {
 		this.fecha = fecha;
 		this.idMedico = idMedico;
 		this.causa = causa;
+		this.coste = coste;
+		this.gravedad = gravedad;
+	}
+	
+	public enum Gravedad {
+		LEVE,
+		MODERADA,
+		GRAVE,
+		MUY_GRAVE;
 	}
 	
 	/**
@@ -47,6 +58,14 @@ public abstract class EntradaHistorial {
 	 */
 	public String getCausa() {
 		return this.causa;
+	}
+	
+	public Gravedad getGravedad() {
+		return this.gravedad;
+	}
+	
+	public int getCoste() {
+		return this.coste;
 	}
 	
 	/**

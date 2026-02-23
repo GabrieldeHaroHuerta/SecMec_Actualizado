@@ -19,10 +19,10 @@ public class PruebaMedica extends EntradaHistorial {
 	 * @param tipoPrueba : Tipo de la PruebaMedica.
 	 * @param resultado : Resultado de la PruebaMedica.
 	 */
-	public PruebaMedica(LocalDate fecha, String idMedico, String causa,
+	public PruebaMedica(LocalDate fecha, String idMedico, String causa, int coste, Gravedad gravedad,
 			TipoPrueba tipoPrueba, String resultado)
 	{
-		super(fecha, idMedico, causa);
+		super(fecha, idMedico, causa, coste, gravedad);
 		this.tipoPrueba = tipoPrueba;
 		this.resultado = resultado;
 	}
@@ -72,6 +72,8 @@ public class PruebaMedica extends EntradaHistorial {
 		return
 				"Prueba de tipo " + this.tipoPrueba.toString()
 				+ " para el día " + this.getFecha().toString()
-				+ " por " + this.getCausa();
+				+ " por " + this.getCausa() 
+				+ " con un valor de " + this.getCoste()
+				+ " es un problema de gravedad " + this.getGravedad();
 	}
 }

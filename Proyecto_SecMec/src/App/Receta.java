@@ -17,8 +17,8 @@ public class Receta extends EntradaHistorial {
 	 * @param idMedico : ID del médico que creó la entrada en el historial.
 	 * @param medicamentos : Medicamentos incluidos en la receta.
 	 */
-	public Receta(LocalDate fecha, String idMedico, List<String> medicamentos) {
-		super(fecha, idMedico, null);
+	public Receta(LocalDate fecha, String idMedico, List<String> medicamentos, int coste, Gravedad gravedad) {
+		super(fecha, idMedico, null, coste, gravedad);
 		this.medicamentos = medicamentos;
 	}
 	
@@ -44,7 +44,9 @@ public class Receta extends EntradaHistorial {
 	@Override
 	public String toString() {
 		return
-				"Receta a fecha de " + this.getFecha().toString()
+				"Receta a fecha de " + this.getFecha().toString() 
+				+ ", Precio: " + this.getCoste()
+				+ ", Tiene una gravedad: " + this.getGravedad()
 				+ ". Medicamentos: " + this.medicamentos.toString();
 	}
 }
